@@ -3,6 +3,7 @@ const fsp = require('fs/promises');
 const path = require('path');
 
 const PORT = Number(process.env.PORT || 3000);
+const HOST = process.env.HOST || '0.0.0.0';
 const PUBLIC_FILE = path.join(__dirname, 'department-tracker.html');
 const DEFAULT_DATA_DIR = process.platform === 'win32' ? path.join(__dirname, '.data') : '/data';
 const DATA_DIR = process.env.DATA_DIR || process.env.RAILWAY_VOLUME_MOUNT_PATH || DEFAULT_DATA_DIR;
@@ -133,7 +134,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => {
-  console.log(`Department Tracker listening on ${PORT}`);
+server.listen(PORT, HOST, () => {
+  console.log(`Department Tracker listening on ${HOST}:${PORT}`);
   console.log(`Data file: ${DATA_FILE}`);
 });
